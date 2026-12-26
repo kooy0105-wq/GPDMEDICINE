@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.3-n37-n49-dialect-p2g-gpdmedicine",
+  "dialects": {
+    "n37_nl_std": {
+      "label": "네덜란드 표준어 (NL-STD)",
+      "lexicalMap": {}
+    },
+    "n38_nl_limburg": {
+      "label": "네덜란드 림뷔르흐 방언 (NL-Limb)",
+      "lexicalMap": {
+        "ik": "ich", "ook": "ouch", "niet": "neet", "goed": "good", "huis": "hoes",
+        "uit": "oet", "water": "waoter", "straat": "straot", "jaar": "jaor", "maar": "mer",
+        "wij": "veer", "jij": "dich", "mijn": "mien", "zijn": "zien", "tijd": "tied",
+        "blij": "blie", "kijken": "kieke", "lopen": "loupe", "kopen": "koupe", "groot": "groet",
+        "brood": "broed", "mooi": "sjoen", "schoon": "sjoen", "spreken": "kalle", "praten": "kalle",
+        "mensen": "luuj", "vriend": "vrind", "dag": "daag", "nacht": "nach", "licht": "leech",
+        "slecht": "sjlech", "sterk": "sjterk", "stad": "sjtad", "steen": "sjtein", "klein": "klein",
+        "veel": "väöl", "met": "mit", "van": "vaan", "naar": "nao", "waar": "wao",
+        "hier": "hei", "daar": "dao"
+      }
+    },
+    "n39_nl_nholland": {
+      "label": "네덜란드 북홀란드 방언 (NL-NH)",
+      "lexicalMap": {
+        "school": "skool", "schip": "skip", "schrijven": "skrijve", "schoon": "skoon",
+        "schoen": "skoen", "schaduw": "skaduw", "misschien": "miskien", "water": "wèter",
+        "kaas": "kèès", "schaap": "skèèp", "jaar": "jèèr", "waar": "wèèr", "daar": "dèèr",
+        "niet": "nie", "wat": "wè", "dat": "dè", "heb": "hei", "hebben": "hebbe",
+        "lopen": "lope", "praten": "prate", "komen": "kome", "maken": "make", "kijken": "kijke",
+        "vandaag": "vandèèg", "morgen": "mörge", "huis": "hois", "buiten": "boite"
+      }
+    },
+    "n40_sv_dalarna": {
+      "label": "스웨덴어 달라르나 방언 (SV-Dalar)",
+      "lexicalMap": {
+        "jag": "ig", "inte": "int", "mycket": "myttjy", "och": "å", "att": "å",
+        "det": "dä", "är": "ä", "var": "va", "har": "ha", "här": "jär", "där": "dar",
+        "hem": "heim", "hemma": "heima", "sten": "stein", "ben": "bein", "hus": "haus",
+        "ut": "aut", "tid": "taid", "liv": "laiv", "vit": "vait", "bra": "go",
+        "liten": "litn", "prata": "språk", "tala": "språk", "träffa": "möt",
+        "vän": "kumpis", "kväll": "kväl", "skog": "skaug", "vatten": "vatn"
+      }
+    },
+    "n41_no_nord": {
+      "label": "북부 노르웨이어 (NB-Nord)",
+      "lexicalMap": {
+        "jeg": "æ", "ikke": "ikkje", "hva": "ka", "hvem": "kem", "hvor": "kor",
+        "hvorfor": "koffor", "hvordan": "kordan", "mye": "mykje", "og": "å",
+        "det": "dæ", "deg": "dæ", "meg": "mæ", "seg": "sæ", "vi": "vi",
+        "dere": "dåkker", "de": "dæm", "dem": "dæm", "her": "hær", "der": "dær",
+        "snakke": "prate", "fortelle": "fortælle", "kaldt": "kaljt", "alltid": "allti",
+        "alle": "alje", "mann": "manj", "vann": "vanj", "kveld": "kvelj",
+        "fjellet": "fjelje", "havet": "have"
+      }
+    },
+    "n42_fi_savo": {
+      "label": "핀란드 사보 방언 (FI-Savo)",
+      "lexicalMap": {
+        "minä": "miä", "sinä": "siä", "me": "myö", "te": "työ", "he": "hyö",
+        "minun": "miun", "sinun": "siun", "minulle": "miulle", "sinulle": "siulle",
+        "tämä": "tää", "tuo": "tua", "nuo": "nua", "maa": "moa", "pää": "peä",
+        "työ": "tyä", "yö": "yä", "tie": "tiä", "vesi": "ves", "kylmä": "kylymä",
+        "jalka": "jalaka", "ilma": "ilima", "silmä": "silimä", "vanha": "vanaha",
+        "puhua": "puhhuu", "tavata": "tavata", "hyvä": "hyvvää", "paljon": "palijo",
+        "nyt": "nytten", "mutta": "mut", "että": "et", "kanssa": "kans",
+        "siellä": "siellä", "täällä": "teällä"
+      }
+    },
+    "n43_ru_pomor": {
+      "label": "러시아 북부 포모르 방언 (RU-Pomor · 오카니예/초카니예)",
+      "lexicalMap": {
+        "что": "што", "чтобы": "штобы", "где": "де", "когда": "когды", "тогда": "тогды",
+        "сюда": "сюды", "туда": "туды", "очень": "баско", "красиво": "баско",
+        "хорошо": "ладно", "говорить": "баять", "разговаривать": "баять",
+        "сейчас": "нынце", "теперь": "нынце", "вечер": "вецер", "чай": "цай",
+        "человек": "целовек", "чистый": "цистый", "море": "морё",
+        "ветер": "погодьё", "холодно": "студёно"
+      }
+    },
+    "n44_et_q3": { "label": "에스토니아어 (ET-EE · Q3 장단음)", "lexicalMap": {} },
+    "n45_ch_valais": {
+      "label": "스위스 발리스 독일어 (DE-Valais)",
+      "lexicalMap": {
+        "ich": "ig", "nicht": "nit", "und": "und", "wir": "wier", "ihr": "ier",
+        "sie": "schi", "ist": "isch", "sind": "schind", "haben": "hä", "gut": "guet",
+        "haus": "Huus", "zeit": "Ziit", "licht": "Liecht", "kind": "Chind", "kalt": "chalt",
+        "klein": "chlii", "kommen": "cho", "sprechen": "redu", "reden": "redu",
+        "treffen": "träffu", "machen": "machu", "gehen": "gah", "sehen": "gseh",
+        "wasser": "Wassär", "berg": "Bärg", "schnee": "Schnee", "abend": "Abund",
+        "tag": "Tag", "nacht": "Nacht", "jetzt": "iez", "hier": "hie", "dort": "därt",
+        "sehr": "fescht", "viel": "vil", "mit": "mit", "auf": "uf", "aus": "us"
+      }
+    },
+    "n46_el_koine": { "label": "코이네 그리스어 (EL-Koine)", "lexicalMap": {} },
+    "n47_he_biblical": { "label": "성서 히브리어 (HE-Bibl)", "lexicalMap": {} },
+    "n48_lv_riga_female": { "label": "라트비아어 여성 전담 ♀ (LV-♀)", "lexicalMap": {} },
+    "n49_lt_crown": { "label": "리투아니아어 49왕관 👑 (LT-Crown)", "lexicalMap": {} }
+  }
+}

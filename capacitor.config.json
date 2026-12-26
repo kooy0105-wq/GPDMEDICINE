@@ -1,0 +1,9 @@
+{
+  "appId": "com.mousedragon.mdsmedicine",
+  "appName": "금수봉황룡 · GPDMEDICINE",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}

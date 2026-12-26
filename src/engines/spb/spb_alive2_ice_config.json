@@ -1,0 +1,65 @@
+{
+  "appVersion": "V1.00",
+  "brandKo": "금수봉황룡",
+  "brandEn": "GPDMEDICINE",
+  "tab": "st_petersburg",
+  "cacheKeyPrefix": "gpd_v100_spb_pincette_v3::",
+  "new_preset_button": {
+    "id": "spb_alive_2_ice",
+    "label": "❄️ 살아숨쉰2",
+    "theme": "ice",
+    "inherit_from": "spb_alive_1",
+    "description": "발트 귀족 О 보존(단어당 1회 안전 하이픈) · Е/Я 안전 변환(어두/모음뒤 ь 금지: читайэт·йэзык · 어말 이중 ьэ 완충: зьэмлеэ·тьэплеэ) · 80~110자 귀족 호흡 병합",
+    "audioProfile": {
+      "playbackRate": 0.96,
+      "preservesPitch": false
+    },
+    "rules": [
+      {
+        "id": "inherit_spb_alive_1",
+        "type": "INHERIT_PRESET",
+        "target": "spb_alive_1"
+      },
+      {
+        "id": "baltic_okanye_single_hyphen",
+        "name": "발트 귀족 О 보존 (단어당 최대 1회 안전 하이픈)",
+        "scope": "ALIVE2_ICE_EXCLUSIVE",
+        "maxHyphensPerWord": 1
+      },
+      {
+        "id": "spb_ekanye_stressed_e",
+        "name": "강세 Е → ЬЭЭ (어두/모음뒤 ЙЭЭ · 어말 이중 ьэ 시 еэ 완충)",
+        "scope": "ALL_WORDS_GLOBAL",
+        "pattern": "е\\u0301",
+        "replace": "ьээ / йээ / еэ"
+      },
+      {
+        "id": "spb_ekanye_stressed_ya",
+        "name": "강세 Я → ЬЙЭЭ (어두/모음뒤 ЙЭЭ · 어두 ь 차단)",
+        "scope": "ALL_WORDS_GLOBAL",
+        "pattern": "я\\u0301",
+        "replace": "ьйээ / йээ"
+      },
+      {
+        "id": "spb_ekanye_unstressed_e",
+        "name": "무강세 Е → ЬЭ (어두/모음뒤 ЙЭ: читает→читайэт)",
+        "scope": "ALL_WORDS_GLOBAL",
+        "pattern": "е(?!\\u0301)",
+        "replace": "ьэ / йэ"
+      },
+      {
+        "id": "spb_ekanye_unstressed_ya",
+        "name": "무강세 Я → ЬЙЭ (어두/모음뒤 ЙЭ: язык→йэзык)",
+        "scope": "ALL_WORDS_GLOBAL",
+        "pattern": "я(?!\\u0301)",
+        "replace": "ьйэ / йэ"
+      },
+      {
+        "id": "russian_aristocratic_breath_split",
+        "name": "80~110자 귀족 호흡 병합 (구두점 전용 · 전치사/접속사 절단 금지)",
+        "scope": "BREATH_CHUNK_GUARD",
+        "maxMergedChars": 110
+      }
+    ]
+  }
+}

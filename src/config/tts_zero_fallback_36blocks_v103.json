@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0-gpdmedicine-zero-fallback-36blocks",
+  "appVersion": "V1.00",
+  "disableSystemSpeechSynthesisFallback": true,
+  "workerLock": {
+    "endpoint": "https://cloudflare-edge-tts.kooy0105.workers.dev/tts",
+    "method": "POST",
+    "payloadKeysOnly": ["text", "voice"]
+  },
+  "chunkingPolicy": {
+    "defaultMaxChars": 75,
+    "rtlArabicMaxChars": 65,
+    "thaiKhmerTibetanMaxChars": 60,
+    "maxSingleRequestChars": 220,
+    "minChunkChars": 12,
+    "prefetchLookaheadChunks": 1,
+    "perChunkTimeoutMs": 15000,
+    "maxRetriesPerChunk": 3,
+    "retryBackoffMs": [600, 1200, 2400],
+    "sequentialExportDelayMs": 300,
+    "autoBisectOnRetry2": true
+  },
+  "cachePrefix": "gpdmedicine_edge_tts_36_v100::"
+}

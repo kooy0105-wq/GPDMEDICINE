@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.0.0-dialect-diff",
+  "enforceStrictDifferentiation": true,
+  "pairs": [
+    {
+      "family": "Finnish",
+      "standardBlock": "B01",
+      "dialectBlocks": [
+        {
+          "blockId": "B02",
+          "name": "페래포흐욜라 사투리 (Lapland)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["lexical_h_metathesis", "vowel_diphthong", "p2g_prosody", "rate_0.92x"],
+          "fallbackTagIfNoLexicalHit": "h-흡입 및 라플란드 운율 P2G 강제 적용"
+        }
+      ]
+    },
+    {
+      "family": "Polish",
+      "standardBlock": "B03",
+      "dialectBlocks": [
+        {
+          "blockId": "B04",
+          "name": "비엘코폴스카 사투리 (Poznań)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["tej_prefix_or_lexical", "voicing_sandhi", "voice_pl_Marek", "rate_0.97x"]
+        },
+        {
+          "blockId": "B05",
+          "name": "포드할레 구랄 사투리 (Tatra)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["mazurzenie", "initial_stress", "final_ch_to_k", "sk_SK_LukasNeural", "rate_0.97x"]
+        },
+        {
+          "blockId": "N01",
+          "name": "폴란드 실레시아 사투리 (Ślōnsko godka)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["silesian_lexical_terozki_fest_chlyb", "pochylone_o_p2g", "pl_PL_MarekNeural", "rate_0.96x"]
+        },
+        {
+          "blockId": "N02",
+          "name": "폴란드 쿠야비 사투리 (Gwara kujawska)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["kuyavian_labialization_o_to_lo", "tera_barzo_dzisioj_lexical", "pl_PL_MarekNeural", "rate_0.97x"]
+        }
+      ]
+    },
+    {
+      "family": "Russian",
+      "standardBlock": "B06",
+      "dialectBlocks": [
+        {
+          "blockId": "B07",
+          "name": "상트페테르부르크 사투리 (SPb)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["ekanye_4tier", "shch_affricate", "chn_retention", "loanword_hard_e", "rate_0.98x"]
+        }
+      ]
+    },
+    {
+      "family": "German",
+      "standardBlock": "B08",
+      "dialectBlocks": [
+        {
+          "blockId": "B09",
+          "name": "북독일 저지 방언 (Plattdeutsch)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["consonant_shift_reversal_p_t_k", "platt_lexical", "voice_de_Killian", "rate_0.96x"]
+        },
+        {
+          "blockId": "N03",
+          "name": "독일 바이에른 사투리 (Bairisch)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["bavarian_lexical_iatz_sakrisch_guad", "de_AT_JonasNeural", "rate_0.95x"]
+        },
+        {
+          "blockId": "N04",
+          "name": "독일 슈바벤 사투리 (Schwäbisch)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["swabian_st_to_scht_sp_to_schp", "diminutive_le_jetzetle_guat", "de_DE_KillianNeural", "rate_0.96x"]
+        }
+      ]
+    },
+    {
+      "family": "Arabic",
+      "standardBlock": "B10",
+      "dialectBlocks": [
+        {
+          "blockId": "B11",
+          "name": "모로코 다리자 (Darija)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["darija_lexical_bzzaf_daba", "maghrebi_voice_ar_MA_Jamal", "short_vowel_reduction"]
+        },
+        {
+          "blockId": "B12",
+          "name": "알제리 다르자 (Darja)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["darja_lexical_bezzaf_dorka", "ar_DZ_IsmaelNeural", "rate_0.96x"]
+        },
+        {
+          "blockId": "N05",
+          "name": "아랍 이집트 방언 (المصرية / Masri)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["masri_lexical_dilwaqti_awi_aysh", "ar_EG_ShakirNeural", "rate_0.98x"]
+        },
+        {
+          "blockId": "N06",
+          "name": "아랍 카타르 방언 (القطرية / Khaliji)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["khaliji_lexical_alhin_wayid_zayn", "ar_QA_MoazNeural", "rate_0.97x"]
+        }
+      ]
+    },
+    {
+      "family": "English",
+      "standardBlock": "B13",
+      "dialectBlocks": [
+        {
+          "blockId": "B14",
+          "name": "캐나다 영어 (Canadian Raising)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["en_CA_LiamNeural", "canadian_raising_p2g"]
+        },
+        {
+          "blockId": "B15",
+          "name": "영국 영어 (RP/Everyday UK)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["en_GB_RyanNeural", "uk_lexical_flat_lift_biscuit"]
+        }
+      ]
+    },
+    {
+      "family": "Spanish",
+      "standardBlock": "B20",
+      "dialectBlocks": [
+        {
+          "blockId": "B21",
+          "name": "콜롬비아 스페인어 (Bogotá/Paisa)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["es_CO_GonzaloNeural", "ahorita_buenisimo_lexical", "seseo_prosody"]
+        },
+        {
+          "blockId": "B22",
+          "name": "아르헨티나 스페인어 (Rioplatense)",
+          "mustDifferFromStandard": true,
+          "diffChannels": ["es_AR_TomasNeural", "che_voseo_sheismo_p2g", "ll_y_to_sh_prosody"]
+        }
+      ]
+    }
+  ]
+}

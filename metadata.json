@@ -1,0 +1,6 @@
+{
+  "name": "금수봉황룡 · GPDMEDICINE",
+  "description": "금수봉황룡 · GPDMEDICINE V1.00 — 200만자+ TXT 무오류 독서 뷰어 · 독서 연동 단어·문법교육·생활회화 과외 · 49블록 사투리·고전 P2G Edge TTS · 복습·오디오북 내보내기",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

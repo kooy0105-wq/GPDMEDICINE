@@ -1,0 +1,132 @@
+{
+  "version": "v9.1",
+  "schemaVersion": "9.1.0-living-spb-o-stress-gate",
+  "appVersion": "V1.03",
+  "targetEngineId": "B07",
+  "gridSlot": "G09",
+  "cacheKeyPrefix": "b07_v10_native_stress_first::",
+  "cachePrefix": "b07_v10_native_stress_first::",
+  "modeId": "living_spb_hyper_max",
+  "audioProfile": {
+    "playbackRate": 0.96,
+    "preservesPitch": false,
+    "chunkPauseMs": 130
+  },
+  "stressVowelGate": {
+    "allowedForSoftE": ["а", "е", "и", "у", "я", "ы", "ю", "ё"],
+    "blockedForSoftE": ["о", "э"],
+    "oStressBadgeText": "О강세 보호: е 원형 유지 (아카니예 방지)"
+  },
+  "hardConsonants": ["ж", "ш", "ц"],
+  "vowels": ["а", "е", "ё", "и", "о", "у", "ы", "э", "ю", "я"],
+  "knownStressDictionary": {
+    "очень": 0,
+    "может": 0,
+    "хочет": 0,
+    "осень": 0,
+    "после": 0,
+    "перевод": 2,
+    "берегов": 2,
+    "сейчас": 1,
+    "свежие": 0,
+    "ветер": 0,
+    "вкусные": 0,
+    "семья": 1,
+    "ещё": 1,
+    "еще": 1,
+    "перекрёсток": 2,
+    "перекресток": 2,
+    "если": 0,
+    "поедете": 1,
+    "грецию": 0,
+    "первозданных": 2,
+    "булочной": 0,
+    "тёплый": 0,
+    "теплый": 0,
+    "пончики": 0,
+    "петербург": 2,
+    "вечером": 0,
+    "пекарне": 1,
+    "лежали": 1,
+    "деревянной": 2
+  },
+  "foreignHardEWords": {
+    "крем": "крэм",
+    "кремом": "крэмом",
+    "музей": "музэй",
+    "паштет": "паштэт",
+    "свитер": "свитэр",
+    "кофе": "кофэ",
+    "кафе": "кафэ",
+    "деканат": "дэканат",
+    "темп": "тэмп",
+    "теннис": "тэннис",
+    "термин": "тэрмин",
+    "тезис": "тэзис",
+    "депо": "дэпо",
+    "купе": "купэ",
+    "модель": "модэль",
+    "проект": "проэкт",
+    "энергия": "энэргия"
+  },
+  "goldenTestsV91": [
+    {
+      "id": "V91_01",
+      "input": "Сейчас в этой булочной тёплый булка и свежие пончики очень вкусные.",
+      "expectedContains": ["Сьэйчас", "булоч-ной", "свежыйэ", "очень", "вкусныйэ"],
+      "forbiddenContains": ["очьэнь", "очэнь"]
+    },
+    {
+      "id": "V91_02",
+      "input": "Если вы поедете в Грецию, там много первозданных и чистых мест.",
+      "expectedStartsWith": "Эсли",
+      "expectedMinRuleCount": 1,
+      "expectedChunkCount": 2
+    },
+    {
+      "id": "V91_03",
+      "input": "Осень после перевод берегов может хочет очень.",
+      "expectedContains": ["Осень", "после", "перевод", "берегов", "может", "хочет", "очень"],
+      "forbiddenContains": ["осьэнь", "посльэ", "можьэт", "хочьэт", "очьэнь"]
+    },
+    {
+      "id": "V91_04",
+      "input": "Ветер ещё перекрёсток семья.",
+      "expectedContains": ["Ветьэр", "йэшчё", "пьэрьэкрёсток", "сьэмья"]
+    }
+  ],
+  "unstressedSoftERules": {
+    "enabled": true,
+    "applyToAllUnstressedE": true,
+    "applyToPreTonicAndPostTonic": true,
+    "protectStressedE": true,
+    "blockWhenStressedVowelIsO": true,
+    "allowedStressedVowels": ["а", "е", "и", "у", "я", "ы", "ю"],
+    "allowOnStressedYo": true,
+    "softConsonantsInsertSoftSignE": [
+      "б", "в", "г", "д", "з", "к", "л", "м", "н", "п", "р", "с", "т", "ф", "х", "ч"
+    ],
+    "hardConsonantsInsertPlainE": ["ж", "ш", "ц"],
+    "vowelsInsertYotE": ["а", "е", "ё", "и", "о", "у", "ы", "э", "ю", "я"],
+    "signsInsertPlainE": ["ь", "ъ"],
+    "procliticSoftEMap": {
+      "не": "ньэ",
+      "без": "бьэз"
+    },
+    "forbidAfterShchCluster": true
+  },
+  "audioProsodyLock": {
+    "playbackRate": 0.96,
+    "preservesPitch": false,
+    "interChunkPoisePauseMs": 130,
+    "splitCommaToPeriod": true,
+    "autoSplitAboveChars": 45
+  },
+  "ttsWorkerLock": {
+    "endpoint": "https://cloudflare-edge-tts.kooy0105.workers.dev/tts",
+    "method": "POST",
+    "payloadKeysOnly": ["text", "voice"],
+    "maxChunkChars": 85,
+    "watchdogTimeoutMs": 7500
+  }
+}

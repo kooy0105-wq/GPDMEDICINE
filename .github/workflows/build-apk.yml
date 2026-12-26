@@ -1,0 +1,77 @@
+name: Build GPDMEDICINE V1.00 APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies and build web bundle
+        run: |
+          npm install --legacy-peer-deps
+          npm run build
+
+      - name: Generate Android project via Capacitor 6
+        run: |
+          npm install --no-save --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 sharp
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+
+      - name: Apply V1.00 versionCode/versionName, permissions and new App Icon
+        run: |
+          node -e '
+            const fs = require("fs");
+            const mPath = "android/app/src/main/AndroidManifest.xml";
+            let m = fs.readFileSync(mPath, "utf8");
+            if (!m.includes("ACCESS_NETWORK_STATE")) {
+              m = m.replace("<application", "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" />\n    <application");
+            }
+            if (!m.includes("RECORD_AUDIO")) {
+              m = m.replace("<application", "<uses-permission android:name=\"android.permission.RECORD_AUDIO\" />\n    <application");
+            }
+            if (!m.includes("usesCleartextTraffic")) {
+              m = m.replace("<application", "<application android:usesCleartextTraffic=\"true\"");
+            }
+            fs.writeFileSync(mPath, m);
+
+            const gPath = "android/app/build.gradle";
+            let g = fs.readFileSync(gPath, "utf8");
+            g = g.replace(/versionCode\s+\d+/, "versionCode 100");
+            g = g.replace(/versionName\s+\"[^\"]+\"/, "versionName \"1.00\"");
+            fs.writeFileSync(gPath, g);
+          '
+          if [ -f scripts/apply-android-icon.mjs ]; then
+            node scripts/apply-android-icon.mjs
+          fi
+
+      - name: Build Debug APK
+        run: |
+          (cd android && chmod +x gradlew && ./gradlew assembleDebug)
+          cp android/app/build/outputs/apk/debug/app-debug.apk GPDMEDICINE-V1.00-debug.apk
+
+      - name: Upload GPDMEDICINE V1.00 APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GPDMEDICINE-V1.00-debug-apk
+          path: GPDMEDICINE-V1.00-debug.apk
+          retention-days: 30

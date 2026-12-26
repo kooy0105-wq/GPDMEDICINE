@@ -1,0 +1,170 @@
+================================================================================
+금수봉황룡 · GPDMEDICINE V1.00 — 상트페테르부르크(G09/B07) '❄️ 살아숨쉰2' 얼음버튼 통합본
+[버전 V1.00 고정 유지 · 독서탭 / 문법교육탭 / 생활회화탭 / TTS탭 / 단어탭 전면 연동]
+(※ .ts 파일 업로드 시 MPEG-TS 비디오 오인 방지용 단일 .txt 통합 아키텍처)
+================================================================================
+
+[0. 절대 불가침 영역 (금수봉황룡 · GPDMEDICINE V1.00 SCOPE LOCK)]
+1) 브랜드 및 버전 고정:
+   - 한글 제목: **`금수봉황룡`**, 영문 제목: **`GPDMEDICINE`**, 앱 버전: **`V1.00`** 엄격 유지!
+   - 구 명칭(`MDSMEDICINE`, `쥐룡기어`, `휘황용기`) 및 `V1.03` 등 다른 버전 표기 절대 금지.
+2) 기존 보호 구역 유지:
+   - 기존 상트페테르부르크 `[살아숨쉰1]`(`🔥 초극강`), 표준/강화/극강/귀족극강 버튼 및
+     7×7(49블록: `G01~G36`, `N37~N49`), 네덜란드 N37~N39 코치 데크, 폴란드 4대 사투리,
+     `N48` 라트비아어(♀ 고정) 로직은 단 1글자도 훼손하지 말 것.
+3) Edge TTS 워커 규격 (절대 변경 금지):
+   - `const DEFAULT_EDGE_TTS_WORKER_URL = 'https://cloudflare-edge-tts.kooy0105.workers.dev/tts';`
+   - 예전 주소(`damp-poetry-732e.kooy0105.workers.dev`) 및 `window.speechSynthesis` 영구 금지.
+   - 요청 규격: `POST`, `mode: 'cors'`, `credentials: 'omit'`, `cache: 'no-store'`,
+     `headers: { 'Content-Type': 'application/json' }`,
+     `body: JSON.stringify({ text: cleanText, voice: profile.voice })` ONLY.
+4) 갤럭시 A35 삼중보호막 & 튕김 방지 유지:
+   - 단일 `<audio>` 영구 재사용, LRU 오디오 캐시 최대 12~15개 + 즉시 `URL.revokeObjectURL()`,
+     10초 `AbortController` 타임아웃, 1줄 단위 엄격 순차 낭독 및 하이라이트 100% 동기화 유지.
+
+================================================================================
+[1. '❄️ 살아숨쉰2' 얼음버튼 UI 및 테마 명세]
+================================================================================
+- 배치 위치: 상트페테르부르크(G09/B07) 모드 바 내 기존 `[살아숨쉰1]` (`🔥 초극강`) 버튼 바로 오른쪽
+- 버튼 ID: `spb_alive_2_ice`
+- 표시 라벨: `❄️ 살아숨쉰2`
+- 서브 라벨: `에까니예 극강 (강세 Е/Я→ЬЭЭ · 무강세 Е/Я→ЬЭ + 살아숨쉰1 통합)`
+- 얼음버튼 Tailwind CSS 스타일:
+  * 비활성(Idle): `bg-gradient-to-r from-cyan-500/20 via-sky-400/25 to-blue-500/20 border border-cyan-400/50 text-cyan-200`
+  * 활성(Active): `bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 font-bold shadow-[0_0_15px_rgba(56,189,248,0.6)] border border-cyan-200`
+- 오디오 프로파일:
+  * `playbackRate: 0.96`, `preservesPitch: false` (기존 살아숨쉰1 귀족 저음 톤 계승)
+  * 캐시 키 프리픽스: `gpd_v100_spb_alive2_ice::`
+
+================================================================================
+[2. 4대 핵심 탭 (독서 · 문법교육 · 생활회화 · TTS + 단어) 실시간 연동 규격]
+================================================================================
+- 전역 상태 (`spbActiveMode`에 `'spb_alive_2_ice'` 추가):
+  어느 탭에서든 `❄️ 살아숨쉰2` 버튼을 켜면 아래 5개 탭에 즉시 동기화된다.
+
+1) [독서 탭] 연동:
+   - 제2출력창 상트페테르부르크 모드 바에 `❄️ 살아숨쉰2` 얼음버튼을 `[살아숨쉰1]` 바로 오른쪽에 배치.
+   - 활성화 시 현재 독서 행에 대해:
+     ① 강세 사전으로 강세 부호(`\u0301`) 선행 부여 →
+     ② `applySpbAlive2IceRule()` 실행 (살아숨쉰1 전체 규칙 계승 + 강세 `Е/Я → ЬЭЭ`, 무강세 `Е/Я → ЬЭ`) →
+     ③ 책읽기 정제기 통과 후 1줄 단위 엄격 순차 낭독(단문 중간 절단 금지).
+
+2) [문법교육 탭] 연동:
+   - `spb_alive_2_ice` 활성 상태에서 독서 문장을 불러오면, 문법 분석 카드에
+     `❄️ 살아숨쉰2 활성` 얼음 배지와 함께 `강세 Е/Я→ЬЭЭ`, `무강세 Е/Я→ЬЭ` 적용 단어 목록을 표시.
+
+3) [생활회화 탭] 연동:
+   - 상트페테르부르크(G09) 1:1 롤플레이 시 `spb_alive_2_ice`가 켜져 있으면,
+     AI 화자 대사의 TTS 발화문에도 `applySpbAlive2IceRule()`을 동일하게 적용하여 얼음 결계 억양으로 발화.
+
+4) [TTS 탭] 연동:
+   - G09(B07) 상트페테르부르크 코치 카드 내 `[살아숨쉰1]` 바로 오른쪽에 `❄️ 살아숨쉰2` 얼음버튼 배치.
+   - 클릭 즉시 ① 번역본 전광판 / ② 강세문장 / ③ TTS읽힘문장(`ьээ`/`ьэ` 반영) 및 하단 1:1 단어 칩 실시간 갱신.
+
+5) [단어 탭] 연동:
+   - 단어 칩 클릭 시 `spb_alive_2_ice`가 켜져 있으면 `applySpbAlive2IceRule()`이 적용된 발음으로 즉시 발화.
+
+================================================================================
+[3. JSON 설정 파일: src/engines/spb/spb_alive2_ice_config.json]
+================================================================================
+```json
+{
+  "appVersion": "V1.00",
+  "brandKo": "금수봉황룡",
+  "brandEn": "GPDMEDICINE",
+  "tab": "st_petersburg",
+  "cacheKeyPrefix": "gpd_v100_spb_alive2_ice::",
+  "new_preset_button": {
+    "id": "spb_alive_2_ice",
+    "label": "❄️ 살아숨쉰2",
+    "theme": "ice",
+    "inherit_from": "spb_alive_1",
+    "description": "살아숨쉰1 전체 규칙 + 모든 단어 강세 Е/Я→ЬЭЭ, 무강세 Е/Я→ЬЭ (상트페테르부르크 에까니예 극강 결계)",
+    "audioProfile": {
+      "playbackRate": 0.96,
+      "preservesPitch": false
+    },
+    "rules": [
+      {
+        "id": "inherit_spb_alive_1",
+        "type": "INHERIT_PRESET",
+        "target": "spb_alive_1"
+      },
+      {
+        "id": "spb_ekanye_stressed_e_ya",
+        "name": "강세 Е/Я → ЬЭЭ",
+        "scope": "ALL_WORDS_GLOBAL",
+        "pattern": "[еяЕЯ]\\u0301",
+        "replace": "ьээ"
+      },
+      {
+        "id": "spb_ekanye_unstressed_e_ya",
+        "name": "무강세 Е/Я → ЬЭ",
+        "scope": "ALL_WORDS_GLOBAL",
+        "pattern": "[еяЕЯ](?!\\u0301)",
+        "replace": "ьэ"
+      }
+    ]
+  }
+}
+```
+
+================================================================================
+[4. TypeScript 엔진 파일: src/engines/spb/spbAlive2IceEngine.ts]
+================================================================================
+```ts
+/**
+ * 금수봉황룡 · GPDMEDICINE V1.00
+ * 상트페테르부르크 [❄️ 살아숨쉰2] 얼음버튼 전역 변환 엔진
+ * - 1단계: 기존 [살아숨쉰1] 규칙 100% 계승 실행
+ * - 2단계: 모든 단어의 강세 있는 Е/Я -> ЬЭЭ, 강세 없는 Е/Я -> ЬЭ 일괄 적용
+ * - 3단계: 연음부호 중복 방지 (ььэ -> ьэ, ььээ -> ьээ) 및 대소문자 보존
+ */
+export function applySpbAlive2IceRule(
+  text: string,
+  applySpbAlive1Rule: (input: string) => string,
+  markStressFn?: (input: string) => string
+): string {
+  if (!text) return '';
+
+  // 0단계: 강세 사전 마킹 함수가 연결되어 있으면 먼저 강세 부호(\u0301) 부여
+  const stressReadyText = markStressFn ? markStressFn(text) : text;
+
+  // 1단계: 살아숨쉰1의 모든 규칙을 먼저 적용
+  let result = applySpbAlive1Rule(stressReadyText);
+
+  // 2단계: 단어 단위로 순회하며 모든 러시아어 단어에 Е/Я 규칙 일괄 적용
+  result = result.replace(/[А-Яа-яЁё\u0301]+/g, (word) => {
+    const hasExplicitStress = /\u0301/.test(word);
+    const vowelMatches = word.match(/[АЕЁИОУЫЭЮЯаеёиоуыэюя]/g);
+    const vowelCount = vowelMatches ? vowelMatches.length : 0;
+
+    let transformed = word;
+
+    if (hasExplicitStress) {
+      // 명시적 강세 부호(\u0301)가 있는 경우
+      // 강세 있는 Е́, Я́ -> ьээ
+      transformed = transformed.replace(/[ея]\u0301/g, 'ьээ');
+      transformed = transformed.replace(/[ЕЯ]\u0301/g, 'ЬЭЭ');
+      // 강세 없는 나머지 е, я -> ьэ
+      transformed = transformed.replace(/[ея]/g, 'ьэ');
+      transformed = transformed.replace(/[ЕЯ]/g, 'ЬЭ');
+    } else if (vowelCount === 1) {
+      // 모음이 1개뿐인 단음절어는 해당 모음이 강세 모음 (예: лес -> льээс, я -> ьээ)
+      transformed = transformed.replace(/[ея]/g, 'ьээ');
+      transformed = transformed.replace(/[ЕЯ]/g, 'ЬЭЭ');
+    } else {
+      // 강세 표기가 없는 다음절어의 경우 무강세 에까니예(ьэ) 일괄 적용
+      transformed = transformed.replace(/[ея]/g, 'ьэ');
+      transformed = transformed.replace(/[ЕЯ]/g, 'ЬЭ');
+    }
+
+    // 3단계: 연음부호 중복 방지 (ььэ -> ьэ, ььээ -> ьээ)
+    transformed = transformed.replace(/ььэ/gi, (m) => (m[0] === 'Ь' ? 'ЬЭ' : 'ьэ'));
+
+    return transformed;
+  });
+
+  return result;
+}
+```
